@@ -18,6 +18,9 @@ const Result = z.object({
     .string()
     .describe("A few words a collector would recognise it by when the text is unhelpful, e.g. 'White label, red ink stamp \"TEST PRESSING\", handwritten B1'. Empty if not needed."),
   confidence: z.enum(["high", "medium", "low"]),
+  recordInView: z
+    .boolean()
+    .describe("False when no sleeve or centre label is the clear subject of the photo: motion blur, a record caught mid-flick, a hand, an empty shelf, the inside of a plain sleeve with the label hidden. True otherwise, even when the label has no readable text."),
 });
 
 const Body = z.object({ image: z.string().min(100) });
@@ -69,6 +72,7 @@ Never guess. Leave a field empty rather than invent it. When there is little or 
       year: parseInt(r.year, 10) || undefined,
       description: r.description || undefined,
       confidence: r.confidence,
+      recordInView: r.recordInView,
     });
   } catch (error) {
     if (error instanceof Anthropic.APIError) {
